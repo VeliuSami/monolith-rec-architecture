@@ -10,6 +10,3 @@ java/latency_analyzer/target/
 # macOS
 .DS_Store
 
-# Generated artifacts for distributed pipeline project
-distributed-pipeline-platform/data/interactions.csv
-distributed-pipeline-platform/output/
