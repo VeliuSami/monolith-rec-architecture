@@ -26,12 +26,19 @@ This repository demonstrates those engineering patterns in a reduced-scale, inte
 ```text
 .
 ├── cpp/embedding_store/         # collisionless vs hashed embedding benchmark
+├── distributed-pipeline-platform/ # Java + Python data pipeline mini-platform
 ├── go/realtime_gateway/         # realtime top-N candidate generation API
 ├── java/latency_analyzer/       # percentile-focused latency report tool
 ├── data/                        # sample latency traces
 ├── docs/architecture.md         # architecture and design rationale
 └── Makefile                     # quick commands
 ```
+
+## Bonus Program: Distributed Data Pipeline Platform
+A separate mini-project is included in `distributed-pipeline-platform/`:
+- processes 120K+ records for candidate generation + training example generation,
+- runs online anomaly detection and release safeguard policies,
+- adds an independent Java release auditor for defense-in-depth validation.
 
 ## Quick Start
 
