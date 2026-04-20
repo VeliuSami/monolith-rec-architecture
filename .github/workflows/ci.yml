@@ -1,0 +1,53 @@
+name: Monolith Multi-Language CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+jobs:
+  cpp:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Configure CMake
+        run: cmake -S cpp/embedding_store -B cpp/embedding_store/build
+      - name: Build C++ benchmark
+        run: cmake --build cpp/embedding_store/build --config Release
+      - name: Run C++ benchmark
+        run: ./cpp/embedding_store/build/embedding_benchmark 200000 32 40000
+
+  go:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+      - name: Build Go gateway
+        working-directory: go/realtime_gateway
+        run: go build .
+      - name: Run Go smoke test
+        working-directory: go/realtime_gateway
+        run: go test ./...
+
+  java:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+      - name: Compile Java analyzer
+        working-directory: java/latency_analyzer
+        run: mvn -q -DskipTests compile
+      - name: Run analyzer
+        working-directory: java/latency_analyzer
+        run: mvn -q exec:java -Dexec.mainClass=com.veliusami.LatencyAnalyzer -Dexec.args="../../data/latency_samples_ms.log"

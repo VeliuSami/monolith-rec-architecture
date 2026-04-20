@@ -1,0 +1,21 @@
+services:
+  realtime-gateway:
+    build:
+      context: .
+      dockerfile: docker/go/Dockerfile
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+
+  cpp-benchmark:
+    build:
+      context: .
+      dockerfile: docker/cpp/Dockerfile
+    command: ["600000", "64", "50000"]
+    profiles: ["bench"]
+
+  java-latency-analyzer:
+    build:
+      context: .
+      dockerfile: docker/java/Dockerfile
+    profiles: ["analysis"]
