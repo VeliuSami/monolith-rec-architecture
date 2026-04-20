@@ -18,6 +18,10 @@ This repository demonstrates those engineering patterns in a reduced-scale, inte
 - **Focus Areas:** Sparse embeddings, online inference, latency optimization, system benchmarking
 - **Outcome:** Reproduced core Monolith concepts at reduced scale and validated performance tradeoffs through benchmarks and profiling workflows.
 
+## Project Timeline
+- **Research window:** Sep 2025 - Mar 2026
+- **Focus:** Monolith paper study, reduced-scale implementation, and performance validation
+
 ## Repository Layout
 ```text
 .
